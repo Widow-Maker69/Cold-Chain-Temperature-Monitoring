@@ -137,10 +137,12 @@
         log-count: new-log-index,
         compliance-breached: (or (not is-compliant) (get compliance-breached shipment))
       }))
-      (if (not is-compliant)
-        (print { warning: "compliance-breach", shipment-id: shipment-id, temp: temperature })
-        (print { action: "log-temperature", shipment-id: shipment-id, temp: temperature })
-      )
+      (print {
+        event: (if (not is-compliant) "compliance-breach" "log-temperature"),
+        shipment-id: shipment-id,
+        temp: temperature,
+        compliant: is-compliant
+      })
       (ok true)
     )
   )
